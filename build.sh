@@ -32,7 +32,7 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
     <key>CFBundleShortVersionString</key><string>1.0</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>LSUIElement</key><true/>
-    <key>NSCalendarsFullAccessUsageDescription</key><string>Îlots affiche tes événements du jour dans le menu de la date.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key><string>Îlots shows the events of the day in the date menu.</string>
     <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>

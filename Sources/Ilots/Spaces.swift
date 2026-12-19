@@ -188,19 +188,19 @@ final class SpacesStore: ObservableObject {
         queue.async {
             // Works when yabai's scripting addition is loaded (SIP off).
             if Shell.run(yabai, ["-m", "space", "--focus", "\(space.index)"]).status == 0 {
-                return log("bureau \(space.index): yabai space --focus")
+                return log("desktop \(space.index): yabai space --focus")
             }
             // Otherwise focusing a window makes macOS switch to its space.
             for app in space.apps where Shell.run(yabai, ["-m", "window", "--focus", "\(app.windowID)"]).status == 0 {
-                return log("bureau \(space.index): via la fenêtre de \(app.name)")
+                return log("desktop \(space.index): through the window of \(app.name)")
             }
             DispatchQueue.main.async {
                 if let app = space.apps.first, Self.activate(app) {
-                    log("bureau \(space.index): via l'activation de \(app.name)")
+                    log("desktop \(space.index): by activating \(app.name)")
                     self.ensureOnScreen(space)
                 } else {
                     // Empty space: only the Mission Control shortcut can reach it.
-                    log("bureau \(space.index): raccourci Mission Control (accessibilité: \(AXIsProcessTrusted()))")
+                    log("desktop \(space.index): Mission Control shortcut (accessibility: \(AXIsProcessTrusted()))")
                     Keys.switchTo(space, among: all)
                 }
             }
@@ -211,11 +211,11 @@ final class SpacesStore: ObservableObject {
         guard let yabai else { return }
         queue.async {
             if Shell.run(yabai, ["-m", "window", "--focus", "\(app.windowID)"]).status == 0 {
-                return log("\(app.name): fenêtre \(app.windowID)")
+                return log("\(app.name): window \(app.windowID)")
             }
             // yabai has no handle on some windows (native fullscreen ones in particular).
             DispatchQueue.main.async {
-                log("\(app.name): activation de l'app (\(Self.activate(app)))")
+                log("\(app.name): app activated (\(Self.activate(app)))")
                 if let space = self.spaces.first(where: { $0.apps.contains { $0.windowID == app.windowID } }) {
                     self.ensureOnScreen(space)
                 }
@@ -230,7 +230,7 @@ final class SpacesStore: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
             let current = Set((WindowServer.displays() ?? []).map(\.current))
             guard !current.isEmpty, !current.contains(space.sid) else { return }
-            log("bureau \(space.index): l'activation n'a pas changé de bureau, raccourci Mission Control")
+            log("desktop \(space.index): activating did not switch desktop, Mission Control shortcut")
             Keys.switchTo(space, among: self.spaces)
         }
     }

@@ -78,7 +78,7 @@ private struct DetailHeader: View {
                 .frame(width: 32, height: 32)
                 .background(Circle().fill(p.accent.opacity(0.20)))
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.system(size: 14, weight: .semibold))
+                Text(title).font(.system(size: 14, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                 Text(subtitle).font(.system(size: 11, weight: .medium)).foregroundStyle(p.muted).lineLimit(1)
             }
             Spacer(minLength: 6)

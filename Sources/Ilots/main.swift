@@ -220,7 +220,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
         spaces.start()
         stats.start()
         front.start()
-        log("démarrage (pid \(getpid())), accessibilité: \(SystemMenus.trusted)")
+        log("started (pid \(getpid())), accessibility: \(SystemMenus.trusted)")
         reconcile()
 
         spaces.$spaces.dropFirst().receive(on: DispatchQueue.main)
@@ -364,7 +364,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
             }
             // Also catches a bar that macOS moved, e.g. when its desktop was removed.
             guard WindowServer.move(bar.panel, to: space) else {
-                log("bureau \(space): impossible d'y attacher la barre, retour à une barre commune")
+                log("desktop \(space): could not attach the bar to it, falling back to one shared bar")
                 bindingBroken = true
                 desktopBars.values.forEach { $0.panel.close() }
                 desktopBars = [:]
@@ -405,7 +405,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
                 // Ordering it in again brings it to the space on screen, which is this one.
                 panel.orderOut(nil)
                 panel.orderFrontRegardless()
-                log("plein écran \(space): barre replacée sur l'espace affiché, espaces \(WindowServer.spaces(of: panel))")
+                log("fullscreen \(space): bar moved back to the space on screen, spaces \(WindowServer.spaces(of: panel))")
             }
             if panel.alphaValue == 0, !peeking, reveal.permanent || reveal.covering { panel.alphaValue = 1 }
         }
@@ -434,7 +434,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
     }
 
     private func spaceDidChange() {
-        closeDetail("changement de bureau")
+        closeDetail("desktop switch")
         // A revealed bar slides away with the fullscreen space being left, content and all.
         fullscreenBars.values.filter(\.shown).forEach { hide($0, after: 0.45) }
         spaces.refresh()
@@ -516,7 +516,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
         reveal.shown = true
         reveal.covering = true
         reveal.leftAt = nil
-        log("plein écran: barre affichée (contenu alpha \(bar.content.alphaValue), calque \(bar.content.layer != nil))")
+        log("fullscreen: bar shown (content alpha \(bar.content.alphaValue), layer \(bar.content.layer != nil))")
         // The cover is opaque at once, only the content fades in.
         bar.panel.alphaValue = 1
         bar.panel.ignoresMouseEvents = false
@@ -572,7 +572,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
                 Launch.url(fallback)
             } else {
                 askedAccess = true
-                log("\(menu.rawValue): accessibilité non accordée, demande affichée")
+                log("\(menu.rawValue): accessibility not granted, request shown")
                 SystemMenus.requestAccess()
                 Launch.url("x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
             }
@@ -592,7 +592,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
             detailClosedByClick = nil
             return
         }
-        if openDetail == kind { return closeDetail("second clic") }
+        if openDetail == kind { return closeDetail("second click") }
         showDetail(kind, under: MouseNSView.lastClickRect)
     }
 
@@ -606,7 +606,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
     }
 
     private func showDetail(_ kind: DetailKind, under anchor: NSRect) {
-        closeDetail("autre menu")
+        closeDetail("another menu")
         let screen = NSScreen.screens.first { $0.frame.insetBy(dx: 0, dy: -2).intersects(anchor) } ?? NSScreen.screens.first
         guard let screen else { return }
 
@@ -643,7 +643,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
         detailHost = host
         openDetail = kind
         details.start(kind)
-        log("menu \(kind.rawValue): ouvert, \(Int(size.width))x\(Int(size.height))")
+        log("menu \(kind.rawValue): opened, \(Int(size.width))x\(Int(size.height))")
 
         // Like a menu, it goes at the next click anywhere else, or with Escape.
         let down: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
@@ -651,15 +651,15 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
             NSEvent.addGlobalMonitorForEvents(matching: down) { [weak self] _ in
                 // The password dialog of a cache purge and the permission dialog of the
                 // calendar are "elsewhere" too: the menu waits for them.
-                if self?.details.purging != true, !CalendarStore.shared.requesting { self?.closeDetail("clic ailleurs") }
+                if self?.details.purging != true, !CalendarStore.shared.requesting { self?.closeDetail("click elsewhere") }
             },
             NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
-                if event.keyCode == 53 { self?.closeDetail("échap") }
+                if event.keyCode == 53 { self?.closeDetail("escape") }
             },
             NSEvent.addLocalMonitorForEvents(matching: down) { [weak self] event in
                 if let self, let kind = self.openDetail, event.window !== self.detailPanel {
                     self.detailClosedByClick = kind
-                    self.closeDetail("clic sur la barre")
+                    self.closeDetail("click on the bar")
                     self.forgetClosedMenuAfterClick()
                 }
                 return event
@@ -694,9 +694,9 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
         panel.invalidateShadow()
     }
 
-    func closeDetail(_ reason: String = "demande") {
+    func closeDetail(_ reason: String = "request") {
         guard let panel = detailPanel else { return }
-        log("menu \(openDetail?.rawValue ?? "?"): fermé (\(reason))")
+        log("menu \(openDetail?.rawValue ?? "?"): closed (\(reason))")
         detailMonitors.forEach(NSEvent.removeMonitor)
         detailMonitors = []
         detailPanel = nil
@@ -736,7 +736,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
 
     private func setPeeking(_ on: Bool) {
         peeking = on
-        if on { closeDetail("barre macOS") }
+        if on { closeDetail("macOS menu bar") }
         let panels = (Array(desktopBars.values) + Array(stickyBars.values)).map(\.panel)
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = 0.16
@@ -829,17 +829,17 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
                 .offset(x: Self.demoMenuX, y: geo.height + 6)
         }
         .frame(width: geo.width, height: sceneHeight, alignment: .topLeading)
-        var ok = write(scene, as: "apercu.jpg")
+        var ok = write(scene, as: "overview.jpg")
         openDetail = nil
 
         // The bar over a fullscreen app: plain black, no capsules.
         let black = Backdrop()
         black.blackout = true
-        ok = write(rootView(geo: geo, backdrop: black, snapshot: true), as: "plein-ecran.png") && ok
+        ok = write(rootView(geo: geo, backdrop: black, snapshot: true), as: "fullscreen.png") && ok
 
         // Each menu on its own, on a transparent background.
-        for (kind, name) in [(DetailKind.network, "menu-reseau"), (.cpu, "menu-processeur"),
-                             (.memory, "menu-memoire"), (.calendar, "menu-calendrier")] {
+        for (kind, name) in [(DetailKind.network, "menu-network"), (.cpu, "menu-cpu"),
+                             (.memory, "menu-memory"), (.calendar, "menu-calendar")] {
             let menu = detailContent(kind, snapshot: true)
                 .shadow(color: .black.opacity(0.30), radius: 14, y: 8)
                 .padding(.horizontal, 24)
@@ -851,7 +851,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate {
     }
 
     /// Where the menu of the README scene hangs: under the processor figure of the sample bar.
-    private static let demoMenuX: CGFloat = 592
+    private static let demoMenuX: CGFloat = 578
 
     /// Renders the bar to a PNG with live data, to check the design without a screen capture.
     @MainActor

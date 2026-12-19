@@ -72,7 +72,7 @@ final class CalendarStore: ObservableObject {
                 // A store created before the grant keeps seeing nothing.
                 self.store = EKEventStore()
                 self.access = Self.currentAccess
-                log("calendrier: accès \(self.access)")
+                log("calendar: access \(self.access)")
                 if let loaded = self.loaded { self.load(loaded) }
             }
         }

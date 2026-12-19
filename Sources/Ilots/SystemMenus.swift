@@ -4,7 +4,7 @@ import ApplicationServices
 /// A real macOS menu, opened by pressing the system's own menu bar item through the
 /// accessibility API. Those items sit under the bar: hidden, but alive.
 enum SystemMenu: String {
-    case controlCenter = "Centre de contrôle"
+    case controlCenter = "Control Center"
     case wifi = "Wi-Fi"
 
     /// Looked for in an item's identifier (com.apple.menuextra.wifi) and description
@@ -55,7 +55,7 @@ enum SystemMenus {
 
     private static func press(_ menu: SystemMenu) -> Bool {
         guard let pid = controlCenterPID else {
-            log("\(menu.rawValue): Control Center ne tourne pas")
+            log("\(menu.rawValue): Control Center is not running")
             return false
         }
         let app = AXUIElementCreateApplication(pid)
@@ -72,14 +72,14 @@ enum SystemMenus {
             ?? items.first { item in menu.needles.contains { item.desc.contains($0) } }
         guard let match else {
             let seen = Set(items.map { "\($0.id)/\($0.desc)" }).sorted().joined(separator: ", ")
-            log("\(menu.rawValue): élément introuvable parmi [\(seen)]")
+            log("\(menu.rawValue): item not found among [\(seen)]")
             // Wi-Fi taken out of the menu bar: Control Center still has it.
             return menu == .wifi ? press(.controlCenter) : false
         }
         let status = AXUIElementPerformAction(match.element, kAXPressAction as CFString)
         // A menu that tracks the mouse keeps the call waiting until it times out: it did open.
         let ok = status == .success || status == .cannotComplete
-        log("\(menu.rawValue): \(ok ? "ouvert" : "échec") (\(match.id), AX \(status.rawValue))")
+        log("\(menu.rawValue): \(ok ? "opened" : "failed") (\(match.id), AX \(status.rawValue))")
         return ok
     }
 

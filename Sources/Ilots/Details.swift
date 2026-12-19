@@ -399,7 +399,7 @@ final class DetailStore: ObservableObject {
 
     /// Asks an app to quit (it may offer to save), or ends the processes of anything else.
     func quit(_ group: MemoryGroup) {
-        log("mémoire: quitter \(group.name) (\(group.pids.count) processus)")
+        log("memory: quit \(group.name) (\(group.pids.count) processes)")
         if let pid = group.appPID, let app = NSRunningApplication(processIdentifier: pid) {
             app.terminate()
         } else {
@@ -433,7 +433,7 @@ final class DetailStore: ObservableObject {
                 } else {
                     self.purgeMessage = french ? "Purge annulée" : "Purge cancelled"
                 }
-                log("mémoire: purge \(ok ? "faite" : "annulée")")
+                log("memory: purge \(ok ? "done" : "cancelled")")
                 // The cache fills up again by itself: the figure does not stay true for long.
                 let shown = self.purgeMessage
                 DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
