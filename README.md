@@ -191,3 +191,7 @@ Les images de cette page sont produites par l'app elle-même à partir de donné
 ## Origine
 
 Îlots est parti d'une configuration [SketchyBar](https://github.com/FelixKratz/SketchyBar) en Lua, le projet de Felix Kratz qui permet de construire sa propre barre sur macOS. Cette app en reprend l'idée et la disposition, réécrites en Swift natif, et lit encore le fichier de couleurs de cette configuration.
+
+## Licence
+
+Îlots est distribué sous licence [MIT](LICENSE).
