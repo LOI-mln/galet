@@ -1,84 +1,85 @@
 <p align="center">
-  <img src="logo.png" width="168" alt="Logo d'Îlots : trois îlots flottants">
+  <img src="logo.png" width="168" alt="Îlots logo: three floating islands">
 </p>
 
 <h1 align="center">Îlots</h1>
 
 <p align="center">
-  Une barre de menus native pour macOS, en Swift.<br>
-  Des îlots flottants aux couleurs du fond d'écran, avec des menus détaillés façon Centre de contrôle.
+  A native menu bar for macOS, written in Swift.<br>
+  Floating islands tinted by your wallpaper, with Control Center style detail menus.
 </p>
 
 <p align="center">
-  <img src="docs/apercu.jpg" alt="La barre Îlots au-dessus d'un bureau, avec le menu du processeur ouvert">
+  <img src="docs/overview.jpg" alt="The Îlots bar over a desktop, with the processor menu open">
 </p>
 
-## En bref
+## At a glance
 
-Îlots remplace la barre de menus du Mac par une rangée d'îlots : les bureaux et leurs apps à gauche, les mesures du système, le Wi-Fi, la batterie et la date à droite. Tout est dessiné en AppKit et SwiftUI, sans script qui tourne en boucle : au repos, la barre consomme autour de 1 % d'un cœur.
+Îlots (French for "islets") replaces the Mac menu bar with a row of islands: desktops and their apps on the left; system figures, Wi-Fi, battery and the date on the right. Everything is drawn with AppKit and SwiftUI, with no script running in a loop: when idle, the bar uses around 1 % of one core.
 
-## Ce que fait chaque îlot
+## What each island does
 
-| Îlot | Affiche | Au clic |
+| Island | Shows | On click |
 | --- | --- | --- |
-| Pomme | Le logo | Laisse apparaître la vraie barre de menus de macOS |
-| Bureaux | Un îlot par bureau, avec les icônes des apps ouvertes | Va sur ce bureau ; le défilement passe au bureau voisin |
-| App active | L'app au premier plan | — |
-| Réseau | Débits d'envoi et de réception | Menu : graphique, adresse IP, signal Wi-Fi, apps qui utilisent le réseau |
-| Processeur | Charge en pourcentage | Menu : historique, charge par cœur, apps les plus gourmandes |
-| Mémoire | Mémoire utilisée | Menu : répartition, pression, apps et services les plus lourds, bouton Quitter, purge du cache |
-| Wi-Fi | État de la connexion | Ouvre le vrai menu Wi-Fi de macOS |
-| Batterie | Pourcentage dans l'icône | Ouvre le vrai Centre de contrôle |
-| Date | Jour et heure | Menu : calendrier du mois et événements du jour choisi |
+| Apple | The logo | Reveals the real macOS menu bar |
+| Desktops | One island per desktop, with the icons of its open apps | Goes to that desktop; scrolling steps to the next one |
+| Front app | The app in front | — |
+| Network | Upload and download rates | Menu: graph, IP address, Wi-Fi signal, apps using the network |
+| Processor | Load as a percentage | Menu: history, load of each core, busiest apps |
+| Memory | Memory in use | Menu: breakdown, pressure, heaviest apps and services, Quit button, cache purge |
+| Wi-Fi | Connection state | Opens the real macOS Wi-Fi menu |
+| Battery | Percentage inside the icon | Opens the real Control Center |
+| Date | Day and time | Menu: month calendar and the events of the day you pick |
 
-## Les menus
+## The menus
 
-Un clic sur le réseau, le processeur, la mémoire ou la date ouvre un menu sous l'îlot. Il se ferme au second clic, au clic ailleurs ou avec Échap.
+Clicking the network, processor, memory or date island drops a menu under it. It closes on a second click, on a click anywhere else, or with Escape.
 
 <table>
   <tr>
-    <td align="center" valign="top"><img src="docs/menu-reseau.png" width="360" alt="Menu réseau"><br><b>Réseau</b><br>Débits, historique, adresse, signal Wi-Fi et apps qui échangent des données.</td>
-    <td align="center" valign="top"><img src="docs/menu-processeur.png" width="360" alt="Menu processeur"><br><b>Processeur</b><br>Historique, part utilisateur et système, charge de chaque cœur.</td>
+    <td align="center" valign="top"><img src="docs/menu-network.png" width="360" alt="Network menu"><br><b>Network</b><br>Rates, history, address, Wi-Fi signal and the apps exchanging data.</td>
+    <td align="center" valign="top"><img src="docs/menu-cpu.png" width="360" alt="Processor menu"><br><b>Processor</b><br>History, user and system share, load of each core.</td>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="docs/menu-memoire.png" width="360" alt="Menu mémoire"><br><b>Mémoire</b><br>Répartition, pression, ce qui consomme le plus, avec Quitter et la purge du cache.</td>
-    <td align="center" valign="top"><img src="docs/menu-calendrier.png" width="360" alt="Menu calendrier"><br><b>Date</b><br>Le mois, les numéros de semaine et les événements du jour choisi.</td>
+    <td align="center" valign="top"><img src="docs/menu-memory.png" width="360" alt="Memory menu"><br><b>Memory</b><br>Breakdown, pressure and what uses the most, with Quit and a cache purge.</td>
+    <td align="center" valign="top"><img src="docs/menu-calendar.png" width="360" alt="Calendar menu"><br><b>Date</b><br>The month, week numbers and the events of the day you pick.</td>
   </tr>
 </table>
 
-## En plein écran
+## In fullscreen
 
-La barre du Mac reste cachée. Celle d'Îlots apparaît quand le pointeur touche le haut de l'écran, sans gélules, posée sur le noir :
+The Mac menu bar stays hidden. The Îlots bar appears when the pointer touches the top of the screen, without capsules, straight on the black:
 
 <p align="center">
-  <img src="docs/plein-ecran.png" alt="La barre en plein écran, sur fond noir">
+  <img src="docs/fullscreen.png" alt="The bar in fullscreen, on a black background">
 </p>
 
-## Autres comportements
+## Other behaviour
 
-- **Un îlot par bureau.** Chaque bureau a sa propre fenêtre de barre, qui glisse avec lui pendant les changements de bureau, comme la barre de macOS.
-- **Par-dessus la barre du Mac.** La barre se place au-dessus de celle de macOS et peint le haut du fond d'écran pour la cacher : aucun réglage système à changer.
-- **Couleurs.** Elles sont relues dès que le fichier de thème change, par exemple quand le fond d'écran change.
+- **One bar per desktop.** Each desktop has its own bar window, which slides with it during desktop switches, like the macOS menu bar.
+- **Over the Mac menu bar.** The bar sits above the macOS one and paints the top strip of the wallpaper to hide it: no system setting to change.
+- **Colours.** They are read again as soon as the theme file changes, for instance when the wallpaper changes.
+- **Language.** The interface follows the system language: French or English.
 
 ## Installation
 
-### Prérequis
+### Requirements
 
-- macOS 14 ou plus récent, avec Xcode ou ses outils en ligne de commande (Swift 5.9 ou plus récent).
-- [yabai](https://github.com/koekeishiya/yabai) pour la liste des bureaux et de leurs fenêtres.
-- Facultatif : un fichier de couleurs (voir [Thème](#thème)). Sans lui, la barre utilise une palette sombre par défaut.
+- macOS 14 or later, with Xcode or its command line tools (Swift 5.9 or later).
+- [yabai](https://github.com/koekeishiya/yabai) for the list of desktops and their windows.
+- Optional: a colour file (see [Theme](#theme)). Without one, the bar uses a default dark palette.
 
-### Compiler
+### Build
 
 ```bash
 ./build.sh
 ```
 
-Le script compile le paquet, assemble `build/Ilots.app` avec son icône, signe l'app et relance la barre si l'agent de connexion est installé.
+The script builds the package, assembles `build/Ilots.app` with its icon, signs the app and restarts the bar if the login agent is installed.
 
-### Lancer à l'ouverture de session
+### Start at login
 
-Créer `~/Library/LaunchAgents/local.ilots.bar.plist` en remplaçant le chemin par le vôtre :
+Create `~/Library/LaunchAgents/local.ilots.bar.plist`, replacing the path with yours:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -88,7 +89,7 @@ Créer `~/Library/LaunchAgents/local.ilots.bar.plist` en remplaçant le chemin p
     <key>Label</key><string>local.ilots.bar</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/chemin/vers/ilots/build/Ilots.app/Contents/MacOS/Ilots</string>
+        <string>/path/to/ilots/build/Ilots.app/Contents/MacOS/Ilots</string>
     </array>
     <key>RunAtLoad</key><true/>
     <key>KeepAlive</key>
@@ -102,41 +103,41 @@ Créer `~/Library/LaunchAgents/local.ilots.bar.plist` en remplaçant le chemin p
 </plist>
 ```
 
-Puis le charger :
+Then load it:
 
 ```bash
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.ilots.bar.plist
 ```
 
-## Autorisations
+## Permissions
 
-| Autorisation | Sert à | Demandée |
+| Permission | Used for | Asked |
 | --- | --- | --- |
-| Accessibilité | Ouvrir le Centre de contrôle et le menu Wi-Fi | Au premier clic sur la batterie ou le Wi-Fi |
-| Calendriers | Afficher les événements dans le menu de la date | Seulement au clic sur le bouton du menu |
-| Mot de passe administrateur | Purger le cache mémoire | À chaque purge, par macOS |
+| Accessibility | Opening Control Center and the Wi-Fi menu | On the first click on the battery or Wi-Fi island |
+| Calendars | Showing events in the date menu | Only when you click the button in that menu |
+| Administrator password | Purging the memory cache | On every purge, by macOS |
 
-### Garder l'autorisation Accessibilité entre deux compilations
+### Keeping the Accessibility permission across builds
 
-Avec une signature ad hoc, macOS considère chaque compilation comme une nouvelle app et oublie l'autorisation. Pour l'éviter, créer une fois un certificat de signature de code auto-signé nommé `Ilots Local Code Signing` (Trousseaux d'accès > Assistant de certification > Créer un certificat, type « Signature de code »). `build.sh` l'utilise dès qu'il existe.
+With an ad hoc signature, macOS sees every build as a new app and forgets the permission. To avoid that, create once a self-signed code signing certificate named `Ilots Local Code Signing` (Keychain Access > Certificate Assistant > Create a Certificate, type "Code Signing"). `build.sh` uses it as soon as it exists.
 
-## Thème
+## Theme
 
-Par défaut, la barre lit `~/.config/sketchybar/colors.lua`, un fichier de lignes `nom = 0xAARRGGBB`. Il peut être généré à partir du fond d'écran, par exemple avec [matugen](https://github.com/InioX/matugen).
+By default the bar reads `~/.config/sketchybar/colors.lua`, a file of `name = 0xAARRGGBB` lines. It can be generated from the wallpaper, for instance with [matugen](https://github.com/InioX/matugen).
 
-| Couleur de la barre | Noms lus, dans l'ordre |
+| Bar colour | Names read, in order |
 | --- | --- |
-| Fond | `black`, `bar.bg` |
-| Texte | `white` |
+| Background | `black`, `bar.bg` |
+| Text | `white` |
 | Accent | `text`, `magenta`, `blue` |
-| Secondaire | `cyan`, `orange` |
-| Tertiaire | `yellow` |
-| Texte discret | `grey` |
-| Surface des îlots | `popup.bg`, `bg1` |
+| Secondary | `cyan`, `orange` |
+| Tertiary | `yellow` |
+| Muted text | `grey` |
+| Island surface | `popup.bg`, `bg1` |
 
-## Réglages
+## Settings
 
-Fichier facultatif `~/.config/ilots/config.json`, relu à chaud :
+Optional file `~/.config/ilots/config.json`, reloaded on the fly:
 
 ```json
 {
@@ -146,52 +147,52 @@ Fichier facultatif `~/.config/ilots/config.json`, relu à chaud :
 }
 ```
 
-| Clé | Valeurs | Effet |
+| Key | Values | Effect |
 | --- | --- | --- |
-| `style` | `"islands"` (défaut), `"single"` | Des îlots séparés, ou une seule longue gélule |
-| `fullscreen` | `true` (défaut), `false` | Affiche ou non la barre dans les apps en plein écran |
-| `colors` | Un chemin | Fichier de couleurs à lire |
+| `style` | `"islands"` (default), `"single"` | Separate islands, or one long capsule |
+| `fullscreen` | `true` (default), `false` | Whether the bar shows over fullscreen apps |
+| `colors` | A path | Colour file to read |
 
-## Organisation du code
+## Code layout
 
-| Fichier | Rôle |
+| File | Role |
 | --- | --- |
-| `main.swift` | Application, fenêtres de la barre, plein écran, ouverture des menus |
-| `Views.swift` | Les îlots de la barre |
-| `Theme.swift`, `Backdrop.swift` | Couleurs, réglages et fond d'écran |
-| `Stats.swift` | Processeur, mémoire, réseau, batterie |
-| `Spaces.swift` | Bureaux yabai et apps ouvertes |
-| `WindowServer.swift` | Rattache une fenêtre de barre à chaque bureau |
-| `SystemMenus.swift` | Centre de contrôle et menu Wi-Fi |
-| `Details.swift`, `DetailViews.swift` | Données et vues des menus détaillés |
-| `CalendarEvents.swift` | Événements du calendrier |
-| `MouseArea.swift` | Survol, clics et défilement |
-| `Icon.swift` | Le logo, dessiné en SwiftUI |
-| `Demo.swift` | Données d'exemple pour les images de ce README |
+| `main.swift` | Application, bar windows, fullscreen, opening the menus |
+| `Views.swift` | The islands of the bar |
+| `Theme.swift`, `Backdrop.swift` | Colours, settings and wallpaper |
+| `Stats.swift` | Processor, memory, network, battery |
+| `Spaces.swift` | yabai desktops and open apps |
+| `WindowServer.swift` | Attaches one bar window to each desktop |
+| `SystemMenus.swift` | Control Center and the Wi-Fi menu |
+| `Details.swift`, `DetailViews.swift` | Data and views of the detail menus |
+| `CalendarEvents.swift` | Calendar events |
+| `MouseArea.swift` | Hover, clicks and scrolling |
+| `Icon.swift` | The logo, drawn in SwiftUI |
+| `Demo.swift` | Sample data for the images of this README |
 
-## Mise au point
+## Debugging
 
-- Journal : `/tmp/ilots.err.log` quand la barre tourne via l'agent de connexion. Il note le démarrage, l'état de l'autorisation Accessibilité, l'ouverture et la fermeture des menus.
-- Rendu hors écran de la barre : `.build/release/Ilots --snapshot barre.png`
-- Rendu hors écran d'un menu : `.build/release/Ilots --snapshot-detail cpu|memory|network|calendar menu.png`
-- Logo : `.build/release/Ilots --icon logo.png 512`
-- Images de ce README : `.build/release/Ilots --readme-images docs`
-- Écrans et bureaux vus par l'app : `.build/release/Ilots --info`
+- Log: `/tmp/ilots.err.log` when the bar runs through the login agent. It records startup, the state of the Accessibility permission, and each menu opening and closing.
+- Offline render of the bar: `.build/release/Ilots --snapshot bar.png`
+- Offline render of a menu: `.build/release/Ilots --snapshot-detail cpu|memory|network|calendar menu.png`
+- Logo: `.build/release/Ilots --icon logo.png 512`
+- Images of this README: `.build/release/Ilots --readme-images docs -AppleLanguages "(en)" -AppleLocale en_US`
+- Screens and desktops as the app sees them: `.build/release/Ilots --info`
 
-## Limites connues
+## Known limits
 
-- La liste des bureaux dépend de yabai.
-- Le rattachement des fenêtres à chaque bureau passe par des fonctions privées du serveur de fenêtres, qu'une mise à jour de macOS peut casser. La barre retombe alors sur une seule fenêtre commune à tous les bureaux.
-- Développée et utilisée sur macOS 26 avec un MacBook à encoche. Le comportement en plein écran sur un écran sans encoche n'a pas été testé.
+- The list of desktops depends on yabai.
+- Attaching a window to each desktop goes through private window server functions, which a macOS update can break. The bar then falls back to a single window shared by all desktops.
+- Built and used on macOS 26 with a notched MacBook. Fullscreen behaviour on a screen without a notch has not been tested.
 
-## À propos des images
+## About the images
 
-Les images de cette page sont produites par l'app elle-même à partir de données d'exemple : les apps, les chiffres, l'adresse réseau et les événements affichés sont inventés.
+The images on this page are produced by the app itself from sample data: the apps, figures, network address and events shown are made up.
 
-## Origine
+## Origin
 
-Îlots est parti d'une configuration [SketchyBar](https://github.com/FelixKratz/SketchyBar) en Lua, le projet de Felix Kratz qui permet de construire sa propre barre sur macOS. Cette app en reprend l'idée et la disposition, réécrites en Swift natif, et lit encore le fichier de couleurs de cette configuration.
+Îlots started from a [SketchyBar](https://github.com/FelixKratz/SketchyBar) configuration in Lua, Felix Kratz's project for building your own bar on macOS. This app takes its idea and layout, rewritten in native Swift, and still reads that configuration's colour file.
 
-## Licence
+## License
 
-Îlots est distribué sous licence [MIT](LICENSE).
+Îlots is released under the [MIT](LICENSE) license.
