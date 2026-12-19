@@ -87,7 +87,7 @@ final class DetailStore: ObservableObject {
     static let rows = 5
     private static let interval = 2.0
 
-    private let queue = DispatchQueue(label: "ilots.details", qos: .utility)
+    private let queue = DispatchQueue(label: "galet.details", qos: .utility)
     private var timer: DispatchSourceTimer?
     /// Bytes each process had received and sent at the previous reading.
     private var lastTraffic: (at: Date, totals: [Int32: (received: Double, sent: Double)])?

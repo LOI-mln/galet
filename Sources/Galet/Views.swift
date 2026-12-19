@@ -213,7 +213,7 @@ struct AppleIsland: View {
                                           (french ? "Afficher la barre des menus macOS" : "Show macOS menu bar", { app.peekMenuBar() }),
                                           (french ? "Recharger le thème" : "Reload theme", { app.reload() }),
                                           nil,
-                                          (french ? "Quitter Îlots" : "Quit Îlots", { NSApp.terminate(nil) }),
+                                          (french ? "Quitter Galet" : "Quit Galet", { NSApp.terminate(nil) }),
                                       ], event: event, view: view)
                                   },
                                   tooltip: french ? "Afficher la barre des menus macOS" : "Show macOS menu bar")

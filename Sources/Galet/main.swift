@@ -915,7 +915,7 @@ if args.contains("--info") {
 }
 
 // One instance only: a second launch (login item + manual run) exits quietly.
-let lock = open(NSTemporaryDirectory() + "ilots.lock", O_CREAT | O_RDWR, 0o600)
+let lock = open(NSTemporaryDirectory() + "galet.lock", O_CREAT | O_RDWR, 0o600)
 if lock < 0 || flock(lock, LOCK_EX | LOCK_NB) != 0 { exit(0) }
 
 app.setActivationPolicy(.accessory)

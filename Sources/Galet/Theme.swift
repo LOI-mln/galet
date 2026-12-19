@@ -82,7 +82,7 @@ final class ThemeStore: ObservableObject {
     @Published private(set) var fullscreenBar = true
 
     private let configURL = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent(".config/ilots/config.json")
+        .appendingPathComponent(".config/galet/config.json")
     private var colorsURL = FileManager.default.homeDirectoryForCurrentUser
         .appendingPathComponent(".config/sketchybar/colors.lua")
     private var stamp = ""

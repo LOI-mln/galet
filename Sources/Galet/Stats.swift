@@ -43,7 +43,7 @@ final class StatsStore: ObservableObject {
             else { l = .other }
             DispatchQueue.main.async { if self?.link != l { self?.link = l } }
         }
-        monitor.start(queue: DispatchQueue(label: "ilots.net"))
+        monitor.start(queue: DispatchQueue(label: "galet.net"))
         notify_register_dispatch("com.apple.system.powersources.source", &token, .main) { [weak self] _ in
             self?.readBattery()
         }

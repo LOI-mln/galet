@@ -26,7 +26,7 @@ final class CalendarStore: ObservableObject {
     private(set) var requesting = false
 
     private var store = EKEventStore()
-    private let queue = DispatchQueue(label: "ilots.calendar", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "galet.calendar", qos: .userInitiated)
     private var loaded: DateInterval?
 
     private static var currentAccess: Access {

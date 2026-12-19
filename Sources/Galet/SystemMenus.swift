@@ -18,7 +18,7 @@ enum SystemMenu: String {
 }
 
 enum SystemMenus {
-    private static let queue = DispatchQueue(label: "ilots.systemmenus", qos: .userInitiated)
+    private static let queue = DispatchQueue(label: "galet.systemmenus", qos: .userInitiated)
 
     static var trusted: Bool { AXIsProcessTrusted() }
 

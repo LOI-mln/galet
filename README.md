@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="logo.png" width="168" alt="Îlots logo: three floating islands">
+  <img src="logo.png" width="168" alt="Galet logo: three floating islands">
 </p>
 
-<h1 align="center">Îlots</h1>
+<h1 align="center">Galet</h1>
 
 <p align="center">
   A native menu bar for macOS, written in Swift.<br>
@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/overview.jpg" alt="The Îlots bar over a desktop, with the processor menu open">
+  <img src="docs/overview.jpg" alt="The Galet bar over a desktop, with the processor menu open">
 </p>
 
 ## At a glance
 
-Îlots (French for "islets") replaces the Mac menu bar with a row of islands: desktops and their apps on the left; system figures, Wi-Fi, battery and the date on the right. Everything is drawn with AppKit and SwiftUI, with no script running in a loop: when idle, the bar uses around 1 % of one core.
+Galet (French for "pebble", the shape of its islands) replaces the Mac menu bar with a row of islands: desktops and their apps on the left; system figures, Wi-Fi, battery and the date on the right. Everything is drawn with AppKit and SwiftUI, with no script running in a loop: when idle, the bar uses around 1 % of one core.
 
 ## What each island does
 
@@ -48,7 +48,7 @@ Clicking the network, processor, memory or date island drops a menu under it. It
 
 ## In fullscreen
 
-The Mac menu bar stays hidden. The Îlots bar appears when the pointer touches the top of the screen, without capsules, straight on the black:
+The Mac menu bar stays hidden. The Galet bar appears when the pointer touches the top of the screen, without capsules, straight on the black:
 
 <p align="center">
   <img src="docs/fullscreen.png" alt="The bar in fullscreen, on a black background">
@@ -75,21 +75,21 @@ The Mac menu bar stays hidden. The Îlots bar appears when the pointer touches t
 ./build.sh
 ```
 
-The script builds the package, assembles `build/Ilots.app` with its icon, signs the app and restarts the bar if the login agent is installed.
+The script builds the package, assembles `build/Galet.app` with its icon, signs the app and restarts the bar if the login agent is installed.
 
 ### Start at login
 
-Create `~/Library/LaunchAgents/local.ilots.bar.plist`, replacing the path with yours:
+Create `~/Library/LaunchAgents/local.galet.bar.plist`, replacing the path with yours:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>Label</key><string>local.ilots.bar</string>
+    <key>Label</key><string>local.galet.bar</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/path/to/ilots/build/Ilots.app/Contents/MacOS/Ilots</string>
+        <string>/path/to/galet/build/Galet.app/Contents/MacOS/Galet</string>
     </array>
     <key>RunAtLoad</key><true/>
     <key>KeepAlive</key>
@@ -98,7 +98,7 @@ Create `~/Library/LaunchAgents/local.ilots.bar.plist`, replacing the path with y
     </dict>
     <key>LimitLoadToSessionType</key><string>Aqua</string>
     <key>ProcessType</key><string>Interactive</string>
-    <key>StandardErrorPath</key><string>/tmp/ilots.err.log</string>
+    <key>StandardErrorPath</key><string>/tmp/galet.err.log</string>
 </dict>
 </plist>
 ```
@@ -106,7 +106,7 @@ Create `~/Library/LaunchAgents/local.ilots.bar.plist`, replacing the path with y
 Then load it:
 
 ```bash
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.ilots.bar.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.galet.bar.plist
 ```
 
 ## Permissions
@@ -119,7 +119,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.ilots.bar.plist
 
 ### Keeping the Accessibility permission across builds
 
-With an ad hoc signature, macOS sees every build as a new app and forgets the permission. To avoid that, create once a self-signed code signing certificate named `Ilots Local Code Signing` (Keychain Access > Certificate Assistant > Create a Certificate, type "Code Signing"). `build.sh` uses it as soon as it exists.
+With an ad hoc signature, macOS sees every build as a new app and forgets the permission. To avoid that, create once a self-signed code signing certificate named `Galet Local Code Signing` (Keychain Access > Certificate Assistant > Create a Certificate, type "Code Signing"). `build.sh` uses it as soon as it exists.
 
 ## Theme
 
@@ -137,7 +137,7 @@ By default the bar reads `~/.config/sketchybar/colors.lua`, a file of `name = 0x
 
 ## Settings
 
-Optional file `~/.config/ilots/config.json`, reloaded on the fly:
+Optional file `~/.config/galet/config.json`, reloaded on the fly:
 
 ```json
 {
@@ -172,12 +172,12 @@ Optional file `~/.config/ilots/config.json`, reloaded on the fly:
 
 ## Debugging
 
-- Log: `/tmp/ilots.err.log` when the bar runs through the login agent. It records startup, the state of the Accessibility permission, and each menu opening and closing.
-- Offline render of the bar: `.build/release/Ilots --snapshot bar.png`
-- Offline render of a menu: `.build/release/Ilots --snapshot-detail cpu|memory|network|calendar menu.png`
-- Logo: `.build/release/Ilots --icon logo.png 512`
-- Images of this README: `.build/release/Ilots --readme-images docs -AppleLanguages "(en)" -AppleLocale en_US`
-- Screens and desktops as the app sees them: `.build/release/Ilots --info`
+- Log: `/tmp/galet.err.log` when the bar runs through the login agent. It records startup, the state of the Accessibility permission, and each menu opening and closing.
+- Offline render of the bar: `.build/release/Galet --snapshot bar.png`
+- Offline render of a menu: `.build/release/Galet --snapshot-detail cpu|memory|network|calendar menu.png`
+- Logo: `.build/release/Galet --icon logo.png 512`
+- Images of this README: `.build/release/Galet --readme-images docs -AppleLanguages "(en)" -AppleLocale en_US`
+- Screens and desktops as the app sees them: `.build/release/Galet --info`
 
 ## Known limits
 
@@ -191,8 +191,8 @@ The images on this page are produced by the app itself from sample data: the app
 
 ## Origin
 
-Îlots started from a [SketchyBar](https://github.com/FelixKratz/SketchyBar) configuration in Lua, Felix Kratz's project for building your own bar on macOS. This app takes its idea and layout, rewritten in native Swift, and still reads that configuration's colour file.
+Galet started from a [SketchyBar](https://github.com/FelixKratz/SketchyBar) configuration in Lua, Felix Kratz's project for building your own bar on macOS. This app takes its idea and layout, rewritten in native Swift, and still reads that configuration's colour file.
 
 ## License
 
-Îlots is released under the [MIT](LICENSE) license.
+Galet is released under the [MIT](LICENSE) license.

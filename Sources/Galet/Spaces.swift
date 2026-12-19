@@ -2,7 +2,7 @@ import AppKit
 import ApplicationServices
 import notify
 
-/// One line per click in the agent's log (/tmp/ilots.err.log), to see what a click did.
+/// One line per click in the agent's log (/tmp/galet.err.log), to see what a click did.
 func log(_ message: String) {
     FileHandle.standardError.write(Data("\(Date().formatted(date: .omitted, time: .standard)) \(message)\n".utf8))
 }
@@ -87,7 +87,7 @@ private struct YDisplay: Decodable {
 final class SpacesStore: ObservableObject {
     @Published private(set) var spaces: [SpaceInfo] = []
 
-    static let notifyName = "local.ilots.refresh"
+    static let notifyName = "local.galet.refresh"
     private static let events = [
         "space_changed", "space_created", "space_destroyed", "display_changed",
         "window_created", "window_destroyed", "window_minimized", "window_deminimized",
@@ -95,7 +95,7 @@ final class SpacesStore: ObservableObject {
     ]
 
     private let yabai = Shell.find("yabai")
-    private let queue = DispatchQueue(label: "ilots.yabai")
+    private let queue = DispatchQueue(label: "galet.yabai")
     private var busy = false
     private var again = false
     private var token: Int32 = 0
@@ -113,7 +113,7 @@ final class SpacesStore: ObservableObject {
         guard let yabai else { return }
         queue.async {
             for e in Self.events {
-                Shell.run(yabai, ["-m", "signal", "--add", "event=\(e)", "label=ilots_\(e)",
+                Shell.run(yabai, ["-m", "signal", "--add", "event=\(e)", "label=galet_\(e)",
                                   "action=/usr/bin/notifyutil -p \(Self.notifyName)"])
             }
         }
@@ -121,7 +121,7 @@ final class SpacesStore: ObservableObject {
 
     func removeSignals() {
         guard let yabai else { return }
-        for e in Self.events { Shell.run(yabai, ["-m", "signal", "--remove", "ilots_\(e)"]) }
+        for e in Self.events { Shell.run(yabai, ["-m", "signal", "--remove", "galet_\(e)"]) }
     }
 
     func refresh() {
